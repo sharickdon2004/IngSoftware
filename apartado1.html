@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ecosistema Digital</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #ffe1a7, #948979);
+    color: white;
+    min-height: 100vh;
+    padding: 100px 40px 60px 40px;
+    background-image: url("../imagenes/fondo.jpeg");
+    background-blend-mode: overlay; 
+}
+
+.titulo {
+    position: fixed;  
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #3e6f55;
+    color: white;
+    font-size: clamp(16px, 4vw, 32px);
+    font-weight: 800;
+    padding: 8px 32px;
+    border-radius: 60px;
+    white-space: nowrap;
+    z-index: 1000;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+    letter-spacing: 1px;
+    text-align: center;
+    backdrop-filter: blur(4px);
+}
+
+.subtitulo {
+    text-align: center;
+    font-size: 1.6rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #3e6f55, #5a9e7a, #3e6f55);
+    background-size: 200% 200%;
+    color: white;
+    display: inline-block;
+    padding: 12px 32px;
+    border-radius: 50px;
+    margin: 20px 0 35px 0;
+    letter-spacing: 1.5px;
+    box-shadow: 0 8px 20px rgba(62, 111, 85, 0.3);
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    animation: gradientShift 3s ease infinite;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.subtitulo-wrapper {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 28px;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 12px;
+}
+
+.card {
+    background: rgba(99, 97, 97, 0.75);
+    backdrop-filter: blur(12px);
+    padding: 24px 16px 20px 16px;
+    border-radius: 28px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 30px rgba(0, 0, 0, 0.3);
+    border-color: #ffffff;
+    background: rgba(83, 128, 84, 0.9);
+}
+
+.icono {
+    width: 110px;
+    height: 110px;
+    object-fit: contain;
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.15);
+    padding: 10px;
+    transition: transform 0.2s ease;
+}
+
+.card:hover .icono {
+    transform: scale(1.02);
+}
+
+.card h3 {
+    font-size: 1.4rem;
+    margin: 8px 0 4px;
+    font-weight: 700;
+}
+
+.card p {
+    font-size: 0.9rem;
+    opacity: 0.9;
+    line-height: 1.4;
+    margin: 0;
+}
+
+.hidden {
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+.show {
+    opacity: 1;
+    transform: translateY(0);
+    transition: all 0.5s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 100px 20px 40px 20px;
+    }
+    
+    .titulo {
+        font-size: 18px;
+        padding: 6px 24px;
+        top: 12px;
+    }
+    
+    .grid {
+        gap: 20px;
+    }
+    
+    .card {
+        padding: 18px 12px;
+    }
+    
+    .icono {
+        width: 80px;
+        height: 80px;
+    }
+    
+    
+}
+</style>
+    </style>
+    
+</head>
+<body>
+
+    <div class="titulo"> Ecosistema FocusPet</div>
+    
+    <section>
+        <br>
+        <br>
+        <h2 class="subtitulo">Aplicación Android</h2>
+        <div class="grid">
+
+            <div class="card hidden">
+                <h3>BLOQUEO DE APLICACIONES</h3>
+                <img src="imagenes/candado.png" alt="Bloqueo" class="icono">
+                <p>Restringe el acceso a apps para mejorar tu enfoque.</p>
+            </div>
+
+            <div class="card hidden">
+                <h3>PREGUNTAS PERSONALIZADAS</h3>
+                <img src="imagenes/secre.png" alt="Bloqueo" class="icono">
+                <p>Evalúa tu conocimiento con preguntas adaptadas.</p>
+            </div>
+
+            <div class="card hidden">
+                <h3>TECNICA DE ESTUDIO POMODORO</h3>
+                <img src="imagenes/reloj.png" alt="Bloqueo" class="icono">
+                <p>Controla tu tiempo con un timer inteligente.</p>
+            </div>
+
+            <div class="card hidden">
+                <h3>CONSEJOS DIARIOS</h3>
+                <img src="imagenes/cerebro.png" alt="Bloqueo" class="icono">
+                <p>Recibe recomendaciones para mejorar tu productividad.</p>
+            </div>
+
+            <div class="card hidden">
+                <h3>FRASES MOTIVACIONALES</h3>
+                <img src="imagenes/bicep.png" alt="Bloqueo" class="icono">
+                <p>Mantente enfocado con inspiración diaria.</p>
+            </div>
+
+            <div class="card hidden">
+                <h3>MASCOTA VIRTUAL "RANGEL"</h3>
+                <img src="imagenes/rangel.png" alt="Bloqueo" class="icono">
+                <p>Sistema de personalización con tu propia mascota.</p>
+            </div>
+
+            <div class="card hidden">
+                <h3>SISTEMA DE RECOMPENSAS</h3>
+                <img src="imagenes/premio.png" alt="Bloqueo" class="icono">
+                <p>Gana recompensas por tus logros.</p>
+            </div>
+
+            <div class="card hidden">
+                <h3>ESTADISTICAS DE ACTIVIDAD</h3>
+                <img src="imagenes/estadisticas.png" alt="Bloqueo" class="icono">
+                <p>Monitorea tu progreso y rendimiento.</p>
+            </div>
+
+            <div class="card hidden">
+                <h3>CHATBOT CON RANGEL</h3>
+                <img src="imagenes/robot.png" alt="Bloqueo" class="icono">
+                <p>Asistente inteligente para ayudarte.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <section>
+        <h2 class="subtitulo">Sitio Web</h2>
+        <div class="grid">
+
+            <div class="card hidden">
+                <h3>Previsualización</h3>
+                <img src="imagenes/telefono.png" alt="Bloqueo" class="icono">
+                <p>Explora la app antes de descargarla.</p>
+            </div>
+
+            <div class="card hidden">
+                <h3>Alianzas Educativas</h3>
+                <img src="imagenes/alianzas.png" alt="Bloqueo" class="icono">
+                <p>Colaboraciones con instituciones.</p>
+            </div>
+
+            <div class="card hidden">
+                <h3>Atención al Cliente</h3>
+                <img src="imagenes/atc.webp" alt="Bloqueo" class="icono">
+                <p>Soporte y ayuda personalizada.</p>
+            </div>
+
+            <div class="card hidden">
+                <h3>Información Estructural</h3>
+                <img src="imagenes/funcionamiento.png" alt="Bloqueo" class="icono">
+                <p>Detalles sobre el funcionamiento del sistema.</p>
+            </div>
+
+            <div class="card hidden">
+                <h3>Test Psicológico</h3>
+                <img src="imagenes/psicologa.png" alt="Bloqueo" class="icono">
+                <p>Evalúa hábitos y comportamiento.</p>
+            </div>
+
+            <div class="card hidden">
+                <h3>Autores</h3>
+                <img src="imagenes/empresario.webp" alt="Bloqueo" class="icono">
+                <p>Conoce el equipo detrás del proyecto.</p>
+            </div>
+
+        </div>
+        <div class="asistente">
+        <!-- <div class="chat" id="btnAbrirChat">
+            💬 Habla con Rangel
+        </div> -->
+        <div class="mascota" id="mascotaChat">
+            <img src="imagenes/mascota.png" alt="mascota">
+        </div>
+    </div>
+
+</div>
+
+<!-- MODAL DEL CHATBOT -->
+<div class="modal-chat" id="modalChat">
+    <div class="modal-header">
+        <div class="header-info">
+            <span class="bot-icon">🤖</span>
+            <div>
+                <strong>Rangel</strong>
+                <small>Asistente FocusPet</small>
+            </div>
+        </div>
+        <button id="btnCerrarChat" class="close-btn">&times;</button>
+    </div>
+    
+    <div class="modal-body" id="chatMensajes">
+        <div class="mensaje bot">
+            <div class="mensaje-contenido">
+                ¡Hola! Soy Rangel 🐾 ¿En qué puedo ayudarte hoy?
+            </div>
+            <div class="mensaje-hora">Ahora</div>
+        </div>
+    </div>
+    
+    <div class="modal-footer">
+        <input type="text" id="mensajeInput" placeholder="Escribe tu mensaje..." autocomplete="off">
+        <button id="btnEnviar">Enviar</button>
+    </div>
+</div>
+        
+        
+    </section>
+   
+    <script>
+        const cards = document.querySelectorAll('.card');
+
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('show');
+        }
+    });
+}, {
+    threshold: 0.2
+});
+
+cards.forEach(card => {
+    observer.observe(card);
+});
+    </script>
+    <script src="funcionalidad.js "></script>
+</body>
+</html>

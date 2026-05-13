@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FocusPet - Asistente de Productividad</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="menu">
+        <div class="linea"></div>
+        <div class="linea"></div>
+        <div class="linea"></div>
+    </div>
+
+    <div class="titulo">FocusPet</div>
+
+    <div class="panel">
+        
+        <a href="apartado1.html">
+            <div class="boton">NUESTRAS FUNCIONES</div>
+        </a>
+        <a href="apartado2.html">
+             <div class="boton">¡SE NUESTRO ALIADO!</div>
+        </a>
+       
+        <a href="test.html">
+            <div class="boton">TU NIVEL DE PROCRASTINACION</div>
+        </a>
+    </div>
+
+    <div class="telefono-box">
+        <video src="imagenes/presentacion.mp4" autoplay muted loop></video>
+    </div>
+
+    <div class="asistente">
+        <!-- <div class="chat" id="btnAbrirChat">
+            💬 Habla con Rangel
+        </div> -->
+        <div class="mascota" id="mascotaChat">
+            <img src="imagenes/mascota.png" alt="mascota">
+        </div>
+    </div>
+
+</div>
+
+<!-- MODAL DEL CHATBOT -->
+<div class="modal-chat" id="modalChat">
+    <div class="modal-header">
+        <div class="header-info">
+            <span class="bot-icon">🤖</span>
+            <div>
+                <strong>Rangel</strong>
+                <small>Asistente FocusPet</small>
+            </div>
+        </div>
+        <button id="btnCerrarChat" class="close-btn">&times;</button>
+    </div>
+    
+    <div class="modal-body" id="chatMensajes">
+        <div class="mensaje bot">
+            <div class="mensaje-contenido">
+                ¡Hola! Soy Rangel 🐾 ¿En qué puedo ayudarte hoy?
+            </div>
+            <div class="mensaje-hora">Ahora</div>
+        </div>
+    </div>
+    
+    <div class="modal-footer">
+        <input type="text" id="mensajeInput" placeholder="Escribe tu mensaje..." autocomplete="off">
+        <button id="btnEnviar">Enviar</button>
+    </div>
+</div>
+
+<script src="funcionalidad.js "></script>
+</body>
+</html>

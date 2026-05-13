@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Test de Procrastinacion - FocusPet</title>
+
+<style>
+
+     body{
+    margin:0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-image: url("../imagenes/fondo.jpeg");
+    display:flex;
+    justify-content:center;
+    align-items:center;
+     height:100vh;
+    }
+
+    .test-card{
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    width:450px;
+    box-shadow:0px 10px 25px rgba(0,0,0,0.2);
+    }
+
+    h2{
+    text-align:center;
+    color:#2f6b4f;
+    }
+
+    .pregunta{
+    margin-top:20px;
+    }
+
+    select{
+    width:100%;
+    padding:8px;
+    border-radius:10px;
+    margin-top:5px;
+    }
+
+    button{
+    margin-top:25px;
+    width:100%;
+    padding:12px;
+    background:#3e6f55;
+    color:white;
+    border:none;
+    border-radius:20px;
+    font-size:16px;
+    cursor:pointer;
+    }
+
+    #resultado{
+    margin-top:20px;
+    text-align:center;
+    font-weight:bold;
+    font-size:18px;
+    }
+    .asistente {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+    z-index: 1000;
+}
+
+.chat {
+    background: #3e6f55;
+    padding: 12px 20px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: bold;
+    color: white;
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+    transition: 0.3s;
+    backdrop-filter: blur(5px);
+}
+
+.chat:hover {
+    transform: scale(1.05);
+    background: #2d5442;
+}
+
+.mascota {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #253f33;
+    box-shadow: 0px 5px 20px rgba(0, 0, 0, 0.3);
+    /* animation: flotar 3s infinite ease-in-out; */
+    cursor: pointer;
+    transition: 0.3s;
+    border: 3px solid #fff;
+}
+
+.mascota:hover {
+    transform: scale(1.08);
+}
+
+.mascota img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ANIMACIONES */
+@keyframes flotar {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-12px); }
+    100% { transform: translateY(0px); }
+}
+
+/* ============================================ */
+/* MODAL DEL CHATBOT - VERSIÓN MEJORADA */
+/* ============================================ */
+
+.modal-chat {
+    display: none;
+    position: fixed;
+    bottom: 120px; /* antes 180px → más cerca de la mascota */
+    right: 30px;
+
+    width: 320px;   /* antes 380px */
+    height: 460px;  /* antes 550px */
+
+    background: white;
+    border-radius: 18px;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+
+    z-index: 1001;
+    flex-direction: column;
+    overflow: hidden;
+
+    animation: slideUp 0.25s ease;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* HEADER DEL CHAT */
+.modal-header {
+    background: linear-gradient(135deg, #3e6f55 0%, #2d5442 100%);
+    color: white;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: bold;
+}
+
+.header-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.bot-icon {
+    font-size: 28px;
+    background: rgba(255,255,255,0.2);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.header-info strong {
+    font-size: 16px;
+    display: block;
+}
+
+.header-info small {
+    font-size: 11px;
+    opacity: 0.9;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+    padding: 0;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: 0.3s;
+}
+
+.close-btn:hover {
+    background: rgba(255,255,255,0.2);
+    transform: scale(1.1);
+}
+
+/* CUERPO DEL CHAT */
+.modal-body {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: #f8f9fa;
+}
+
+/* Scroll personalizado */
+.modal-body::-webkit-scrollbar {
+    width: 6px;
+}
+
+.modal-body::-webkit-scrollbar-track {
+    background: #e0e0e0;
+    border-radius: 3px;
+}
+
+.modal-body::-webkit-scrollbar-thumb {
+    background: #3e6f55;
+    border-radius: 3px;
+}
+
+/* MENSAJES */
+.mensaje {
+    display: flex;
+    flex-direction: column;
+    max-width: 85%;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.mensaje.usuario {
+    align-self: flex-end;
+}
+
+.mensaje.bot {
+    align-self: flex-start;
+}
+
+.mensaje-contenido {
+    padding: 10px 14px;
+    border-radius: 18px;
+    font-size: 14px;
+    line-height: 1.4;
+    word-wrap: break-word;
+}
+
+.mensaje.usuario .mensaje-contenido {
+    background: linear-gradient(135deg, #3e6f55 0%, #2d5442 100%);
+    color: white;
+    border-bottom-right-radius: 5px;
+}
+
+.mensaje.bot .mensaje-contenido {
+    background: white;
+    color: #333;
+    border-bottom-left-radius: 5px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.mensaje-hora {
+    font-size: 10px;
+    color: #999;
+    margin-top: 4px;
+    padding: 0 5px;
+}
+
+.mensaje.usuario .mensaje-hora {
+    text-align: right;
+}
+
+/* FOOTER DEL CHAT */
+.modal-footer {
+    padding: 15px 20px;
+    background: white;
+    display: flex;
+    gap: 10px;
+    border-top: 1px solid #e0e0e0;
+}
+
+.modal-footer input {
+    flex: 1;
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 25px;
+    outline: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.modal-footer input:focus {
+    border-color: #3e6f55;
+    box-shadow: 0 0 0 2px rgba(62, 111, 85, 0.2);
+}
+
+.modal-footer button {
+    background: linear-gradient(135deg, #3e6f55 0%, #2d5442 100%);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.modal-footer button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+}
+
+/* INDICADOR DE ESCRITURA */
+.typing-indicator {
+    display: flex;
+    gap: 4px;
+    padding: 10px 14px;
+    background: white;
+    border-radius: 18px;
+    border-bottom-left-radius: 5px;
+    width: fit-content;
+}
+
+.typing-indicator span {
+    width: 8px;
+    height: 8px;
+    background: #999;
+    border-radius: 50%;
+    animation: typing 1.4s infinite;
+}
+
+.typing-indicator span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.typing-indicator span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes typing {
+    0%, 60%, 100% {
+        transform: translateY(0);
+        opacity: 0.5;
+    }
+    30% {
+        transform: translateY(-8px);
+        opacity: 1;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="test-card">
+    <h2>Test de Procrastinación</h2>
+
+    <div class="pregunta">
+    1. ¿Con que frecuencia pospones tareas importantes?
+    <select class="respuesta">
+        <option value="1">Nunca</option>
+        <option value="2">Rara vez</option>
+        <option value="3">A veces</option>
+        <option value="4">Frecuentemente</option>
+        <option value="5">Siempre</option>
+    </select>
+    </div>
+
+    <div class="pregunta">
+    2. ¿Te distraes con redes sociales mientras trabajas?
+    <select class="respuesta">
+        <option value="1">Nunca</option>
+        <option value="2">Rara vez</option>
+        <option value="3">A veces</option>
+        <option value="4">Frecuentemente</option>
+        <option value="5">Siempre</option>
+
+        </select>
+    </div>
+
+    <div class="pregunta">
+    3. ¿Dejas tareas para hacen en ultimo momento?
+        <select class="respuesta">
+        <option value="1">Nunca</option>
+        <option value="2">Rara vez</option>
+        <option value="3">A veces</option>
+        <option value="4">Frecuentemente</option>
+        <option value="5">Siempre</option>
+
+        </select>
+    </div>
+
+    <div class="pregunta">
+    4. ¿Te cuesta iniciar actividades importantes?
+        <select class="respuesta">
+            <option value="1">Nunca</option>
+            <option value="2">Rara vez</option>
+            <option value="3">A veces</option>
+            <option value="4">Frecuentemente</option>
+            <option value="5">Siempre</option>
+        </select>
+    </div>
+
+<div class="pregunta">
+    5. ¿Pierdes la concentracion con facilidad?
+        <select class="respuesta">
+            <option value="1">Nunca</option>
+            <option value="2">Rara vez</option>
+            <option value="3">A veces</option>
+            <option value="4">Frecuentemente</option>
+            <option value="5">Siempre</option>
+        </select>
+    </div>
+
+<button onclick="calcularResultado()">Ver resultado</button>
+
+<div id="resultado"></div>
+
+
+</div>
+
+ <div class="asistente">
+        <!-- <div class="chat" id="btnAbrirChat">
+            💬 Habla con Rangel
+        </div> -->
+        <div class="mascota" id="mascotaChat">
+            <img src="imagenes/mascota.png" alt="mascota">
+        </div>
+    </div>
+
+</div>
+
+<!-- MODAL DEL CHATBOT -->
+<div class="modal-chat" id="modalChat">
+    <div class="modal-header">
+        <div class="header-info">
+            <span class="bot-icon">🤖</span>
+            <div>
+                <strong>Rangel</strong>
+                <small>Asistente FocusPet</small>
+            </div>
+        </div>
+        <button id="btnCerrarChat" class="close-btn">&times;</button>
+    </div>
+    
+    <div class="modal-body" id="chatMensajes">
+        <div class="mensaje bot">
+            <div class="mensaje-contenido">
+                ¡Hola! Soy Rangel 🐾 ¿En qué puedo ayudarte hoy?
+            </div>
+            <div class="mensaje-hora">Ahora</div>
+        </div>
+    </div>
+    
+    <div class="modal-footer">
+        <input type="text" id="mensajeInput" placeholder="Escribe tu mensaje..." autocomplete="off">
+        <button id="btnEnviar">Enviar</button>
+    </div>
+</div>
+<!-- // Calcular resultado del test -->
+<script>
+
+    function calcularResultado(){
+
+    let respuestas=document.querySelectorAll(".respuesta");
+
+    let total=0;
+
+    respuestas.forEach(r=>{
+    total+=parseInt(r.value);
+    });
+
+    let mensaje="";
+
+    if(total<=10){
+        mensaje="Nivel bajo de procrastinacion";
+    }
+    else if(total<=18){
+        mensaje="Nivel moderado de procrastinacion";
+    }
+    else{
+        mensaje="Nivel alto de procrastinacion";
+    }
+
+    document.getElementById("resultado").innerText=mensaje;
+
+}
+
+</script>
+
+<script src="funcionalidad.js "></script>
+</body>
+</html>
